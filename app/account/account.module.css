@@ -137,17 +137,6 @@
   line-height: 1.55;
 }
 
-.placeholderCard button {
-  margin-top: 22px;
-  padding: 10px 15px;
-  border: 0;
-  border-radius: 10px;
-  background: #eceae4;
-  color: #858b94;
-  font: inherit;
-  font-weight: 750;
-}
-
 .signOutButton {
   padding: 11px 18px;
   border: 1px solid #c9c8c2;
@@ -198,16 +187,20 @@
 }
 
 .listenerProfile {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   padding: 14px 16px;
   background: #f5f7ff;
   border: 1px solid #dfe4f3;
   border-radius: 16px;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
 }
 
-.listenerProfile > span {
+.listenerAvatar {
   display: grid;
   width: 48px;
   height: 48px;
@@ -217,6 +210,31 @@
   background: #f8cb65;
   border-radius: 50%;
   font-size: 25px;
+}
+
+.listenerHeader {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dfe4f3;
+}
+
+.listenerHeader > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.activeListenerBadge {
+  margin-left: auto;
+  padding: 5px 9px;
+  color: #17316f;
+  background: #e1e7ff;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 .listenerProfile strong {
@@ -463,7 +481,7 @@
   cursor: pointer;
   font: inherit;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .deleteProfileButton:hover:not(:disabled) {
@@ -482,15 +500,13 @@
   opacity: 0.6;
 }
 
-.listenerProfile {
-  flex-wrap: wrap;
-}
-
 .profileActions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 3px;
   margin-left: auto;
+  flex-wrap: wrap;
 }
 
 .editProfileButton {
@@ -502,7 +518,7 @@
   cursor: pointer;
   font: inherit;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .editProfileButton:hover {
@@ -518,7 +534,8 @@
 
 .editProfileForm {
   display: grid;
-  flex: 0 0 100%;
+  grid-column: 1 / -1;
+  min-width: 0;
   gap: 20px;
   padding: 20px;
   margin-top: 8px;
@@ -578,4 +595,51 @@
 .saveProfileButton:focus-visible {
   outline: 3px solid rgb(73 109 242 / 25%);
   outline-offset: 2px;
+}
+
+.placeholderCard .listenerSelectButton {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #496df2;
+  border-radius: 9px;
+  background: white;
+  color: #496df2;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.placeholderCard .activeListenerButton {
+  background: #496df2;
+  color: white;
+}
+
+.listenerSelectButton:disabled {
+  cursor: default;
+}
+
+.listenerSelectButton:focus-visible {
+  outline: 3px solid rgb(73 109 242 / 25%);
+  outline-offset: 2px;
+}
+
+.listenerProfileActive {
+  border-color: #496df2;
+  box-shadow: 0 0 0 1px #496df2;
+}
+
+@media (max-width: 480px) {
+  .listenerProfile {
+    grid-template-columns: 1fr;
+  }
+
+  .profileActions {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .listenerHeader {
+    flex-wrap: wrap;
+  }
 }

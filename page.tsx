@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, ChevronRight, Headphones, Heart, LockKeyhole, Menu, Pause, Play, Search, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronRight, Headphones, Heart, LockKeyhole, Menu, Pause, Play, Search} from "lucide-react";
 
 const stories = [
   { title: "Moon Garden", eyebrow: "Ages 5–8 · 18 min", tone: "moon", symbol: "☾" },
