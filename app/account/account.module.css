@@ -66,7 +66,8 @@
 .grid {
   margin-bottom: 32px;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
   gap: 20px;
 }
 
@@ -82,8 +83,38 @@
 
 .profileCard {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  min-width: 0;
+}
+
+.parentHeader {
+  display: flex;
   align-items: center;
   gap: 22px;
+}
+
+.parentHeader > div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.parentDetail {
+  padding-top: 22px;
+  border-top: 1px solid #e2e5ec;
+}
+
+.parentDetail a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #496df2;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.parentDetail a:hover {
+  text-decoration: underline;
 }
 
 .avatar {
@@ -105,17 +136,10 @@
   letter-spacing: -0.025em;
 }
 
-.profileCard p:last-child,
+.parentHeader p:last-child,
 .placeholderCard > p {
   margin: 0;
   color: #6b7483;
-}
-
-.detailCard {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  grid-column: 1 / -1;
 }
 
 .value,
@@ -642,4 +666,72 @@
   .listenerHeader {
     flex-wrap: wrap;
   }
+}
+
+.listenerFavourites {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border-top: 1px solid #dfe4f3;
+  padding-top: 10px;
+}
+
+.favouritesToggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 6px 0;
+  color: #405173;
+  background: transparent;
+  border: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+}
+
+.favouritesToggle span {
+  flex: 1;
+}
+
+.favouritesToggle svg:first-child {
+  color: #e6634c;
+}
+
+.favouritesToggle:hover {
+  color: #496df2;
+}
+
+.favouritesToggle:focus-visible {
+  outline: 2px solid #496df2;
+  outline-offset: 3px;
+}
+
+.favouriteList {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #dfe4f3;
+}
+
+.favouriteStory {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  color: #405173;
+  font-size: 13px;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 160ms ease;
+}
+
+.favouriteStory span {
+  flex: 1;
+}
+
+.favouriteStory:hover {
+  background: #e7ecfa;
 }

@@ -4,7 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
-export default function AuthNavLink() {
+export default function AuthNavLink({
+  className = "text-button",
+}: {
+  className?: string;
+}) {
   const [isSignedIn, setIsSignedIn] = useState(false);
 
   useEffect(() => {
@@ -27,7 +31,7 @@ export default function AuthNavLink() {
 
   return (
     <Link
-      className="text-button"
+      className={className}
       href={isSignedIn ? "/account" : "/auth"}
     >
       {isSignedIn ? "My account" : "Sign in"}

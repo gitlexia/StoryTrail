@@ -265,6 +265,7 @@ export async function setActiveListenerProfile(
 
   await writeActiveListenerId(data.id);
 
+  revalidatePath("/");
   revalidatePath("/account");
   revalidatePath("/stories");
 
@@ -278,7 +279,6 @@ export async function signOut() {
   const supabase = await createClient();
 
   await supabase.auth.signOut();
-  await clearActiveListener();
 
   revalidatePath("/", "layout");
   redirect("/auth");
