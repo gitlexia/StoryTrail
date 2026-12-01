@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { LockKeyhole } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { hasPlus } from "@/lib/plus";
-import { catalogue, storyCover } from "@/lib/catalogue";
+import { catalogue } from "@/lib/catalogue";
+import { storyCover } from "@/lib/story-covers";
 import EditorialShell from "@/components/editorial-shell";
 import StoryPlayer from "./story-player";
 import styles from "../discovery.module.css";
@@ -37,7 +38,12 @@ export default async function StoryPage({ params }: Props) {
   return <EditorialShell><section className={`${styles.wrap} ${styles.hero}`}>
     <div className={styles.art}><Image src={storyCover(slug)} fill alt="" priority sizes="(max-width: 820px) 100vw, 45vw" /></div>
     <div>
-      <Link className={styles.secondary} href="/stories">← All stories</Link>
+      <Link
+        className={`${styles.secondary} ${styles.backLink}`}
+        href="/stories"
+      >
+        ← All stories
+      </Link>
       <p className={styles.kicker}>{story.category} · Ages {story.ages} · {story.premium ? "StoryTrail Plus" : "Free story"}</p>
       <h1>{story.title}</h1>
       <p className={styles.lead}>{story.description}</p>

@@ -9,6 +9,8 @@ import ProfileControls from "./profile-controls";
 import ProfileSelector from "./profile-selector";
 import styles from "./account.module.css";
 import { avatarSymbols } from "@/lib/listener-avatars";
+import type { getFamilyFavourites } from "@/lib/listener-favourites";
+import ListenerFavouriteList from "./listener-favourite-list";
 
 type ListenerProfile = {
   id: string;
@@ -21,11 +23,13 @@ type ListenerProfile = {
 type ListenerProfileListProps = {
   profiles: ListenerProfile[];
   activeListenerId: string | null;
+  familyFavourites: Awaited<ReturnType<typeof getFamilyFavourites>>;
 };
 
 export default function ListenerProfileList({
   profiles,
   activeListenerId,
+  familyFavourites,
 }: ListenerProfileListProps) {
   const [optimisticId, setOptimisticId] =
     useOptimistic(activeListenerId);
@@ -93,6 +97,12 @@ export default function ListenerProfileList({
         />
 
         <ProfileControls profile={profile} />
+        <ListenerFavouriteList
+            favourites={familyFavourites.filter(
+                (favourite) =>
+                favourite.listener_profile_id === profile.id
+            )}
+        />
         </div>
       ))}
 

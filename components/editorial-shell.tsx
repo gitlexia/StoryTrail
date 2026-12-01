@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import styles from "./editorial.module.css";
+import AuthNavLink from "@/components/auth-nav-link";
 
 export default function EditorialShell({ children }: { children: ReactNode }) {
   return (
@@ -11,6 +12,7 @@ export default function EditorialShell({ children }: { children: ReactNode }) {
           <Link href="/stories">Discover</Link>
           <Link href="/for-parents">For parents</Link>
           <Link href="/membership">Membership</Link>
+          <AuthNavLink className="" />
         </nav>
       </header>
       {children}

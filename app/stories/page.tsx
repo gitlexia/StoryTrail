@@ -5,11 +5,17 @@ import styles from "./discovery.module.css";
 import Link from "next/link";
 import { getActiveListenerProfile } from "@/lib/listener-profiles";
 import { avatarSymbols } from "@/lib/listener-avatars";
+import { getPublishedStories } from "@/lib/stories";
+import { getListenerFavouriteIds } from "@/lib/listener-favourites";
 
 export const metadata: Metadata = { title: "All stories | StoryTrail", description: "Explore StoryTrail’s illustrated library of audio stories for kids." };
 
 export default async function StoriesPage() {
   const listener = await getActiveListenerProfile();
+  const stories = await getPublishedStories();
+  const favouriteIds = listener
+  ? await getListenerFavouriteIds(listener.id)
+  : [];
   return <EditorialShell><section className={styles.wrap}>
     <p className={styles.kicker}>The listening library</p>
     <h1>Find their next adventure.</h1>
@@ -35,6 +41,10 @@ export default async function StoriesPage() {
         </Link>
       </div>
     )}
-    <CatalogueGrid />
+    <CatalogueGrid
+  stories={stories}
+  favouriteIds={favouriteIds}
+  activeListenerId={listener?.id ?? null}
+/>
   </section></EditorialShell>;
 }

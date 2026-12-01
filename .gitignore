@@ -7,3 +7,4 @@ node_modules/
 .vscode/
 Moon-Garden/
 generated-audio/
+supabase/.temp/

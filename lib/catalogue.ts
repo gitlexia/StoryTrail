@@ -20,4 +20,3 @@ const plus = [
 ].map(([slug,title,category,ages,description]) => ({ slug,title,category,ages,description,premium:true,previewPath:null }));
 
 export const catalogue = [...featured, ...plus];
-export const storyCover = (slug: string) => `/story-covers/${slug}.webp`;

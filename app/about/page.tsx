@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import EditorialShell from "@/components/editorial-shell";
-import { storyCover } from "@/lib/catalogue";
+import { storyCover } from "@/lib/story-covers";
 import styles from "../stories/discovery.module.css";
 
 export const metadata: Metadata = { title: "Why families choose StoryTrail", description: "A little about StoryTrail and the everyday moments it was made for." };

@@ -8,6 +8,7 @@ import { billingCustomer, hasPlus } from "@/lib/plus";
 import { openBillingPortal } from "@/app/membership/actions";
 import ListenerProfileList from "./listener-profile-list";
 import { getActiveListenerId } from "@/lib/listener-profiles";
+import { getFamilyFavourites } from "@/lib/listener-favourites";
 
 export default async function AccountPage() {
   const supabase = await createClient();
@@ -29,6 +30,9 @@ export default async function AccountPage() {
     console.error("Unable to load listener profiles:", profilesError);
   }
   const activeListenerId = await getActiveListenerId();
+  const familyFavourites = await getFamilyFavourites(
+    profiles?.map((profile) => profile.id) ?? []
+  );
 
   let customer: string | undefined;
   let membership = "Free listener";
@@ -75,36 +79,41 @@ export default async function AccountPage() {
 
         <div className={styles.grid}>
           <article className={styles.profileCard}>
-            <div className={styles.avatar} aria-hidden="true">
-              {displayName.charAt(0).toUpperCase()}
+            <div className={styles.parentHeader}>
+              <div className={styles.avatar} aria-hidden="true">
+                {displayName.charAt(0).toUpperCase()}
+              </div>
+
+              <div>
+                <p className={styles.label}>Signed in as</p>
+                <h2>{displayName}</h2>
+                <p>{user.email}</p>
+              </div>
             </div>
 
-            <div>
-              <p className={styles.label}>Signed in as</p>
-              <h2>{displayName}</h2>
-              <p>{user.email}</p>
-            </div>
-          </article>
-
-          <article className={styles.detailCard}>
-            <div>
+            <div className={styles.parentDetail}>
               <p className={styles.label}>Membership</p>
               <p className={styles.value}>{membership}</p>
+
               {customer && process.env.STORYTRAIL_BILLING_PORTAL === "true" ? (
                 <form action={openBillingPortal}>
                   <button type="submit">Manage subscription</button>
                 </form>
-              ) : <Link href="/membership">View plans</Link>}
+              ) : (
+                <Link href="/membership">View plans</Link>
+              )}
             </div>
 
-            <div>
+            <div className={styles.parentDetail}>
               <p className={styles.label}>Member since</p>
               <p className={styles.value}>{joinedDate}</p>
             </div>
 
-            <div>
+            <div className={styles.parentDetail}>
               <p className={styles.label}>Email status</p>
-              <p className={styles.verified}>Verified</p>
+              <p className={user.email_confirmed_at ? styles.verified : styles.value}>
+                {user.email_confirmed_at ? "Verified" : "Not verified"}
+              </p>
             </div>
           </article>
 
@@ -120,6 +129,7 @@ export default async function AccountPage() {
               <ListenerProfileList
                 profiles={profiles}
                 activeListenerId={activeListenerId}
+                familyFavourites={familyFavourites}
               />
             ) : (
               <p>
