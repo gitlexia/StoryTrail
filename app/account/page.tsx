@@ -4,14 +4,10 @@ import { createClient } from "@/lib/supabase/server";
 import { signOut } from "./actions";
 import ProfileForm from "./profile-form";
 import styles from "./account.module.css";
-import ProfileControls from "./profile-controls";
-
-const avatarSymbols: Record<string, string> = {
-  moon: "☾",
-  star: "✦",
-  rocket: "🚀",
-  forest: "♧",
-};
+import { billingCustomer, hasPlus } from "@/lib/plus";
+import { openBillingPortal } from "@/app/membership/actions";
+import ListenerProfileList from "./listener-profile-list";
+import { getActiveListenerId } from "@/lib/listener-profiles";
 
 export default async function AccountPage() {
   const supabase = await createClient();
@@ -31,6 +27,16 @@ export default async function AccountPage() {
 
   if (profilesError) {
     console.error("Unable to load listener profiles:", profilesError);
+  }
+  const activeListenerId = await getActiveListenerId();
+
+  let customer: string | undefined;
+  let membership = "Free listener";
+  try {
+    customer = await billingCustomer(user.id);
+    if (customer && await hasPlus(user.id)) membership = "StoryTrail Plus";
+  } catch {
+    membership = "Status unavailable";
   }
 
   const displayName =
@@ -52,7 +58,7 @@ export default async function AccountPage() {
           StoryTrail
         </Link>
 
-        <Link className={styles.homeLink} href="/">
+        <Link className={styles.homeLink} href="/stories">
           Back to stories
         </Link>
       </nav>
@@ -83,7 +89,12 @@ export default async function AccountPage() {
           <article className={styles.detailCard}>
             <div>
               <p className={styles.label}>Membership</p>
-              <p className={styles.value}>Free listener</p>
+              <p className={styles.value}>{membership}</p>
+              {customer && process.env.STORYTRAIL_BILLING_PORTAL === "true" ? (
+                <form action={openBillingPortal}>
+                  <button type="submit">Manage subscription</button>
+                </form>
+              ) : <Link href="/membership">View plans</Link>}
             </div>
 
             <div>
@@ -106,22 +117,10 @@ export default async function AccountPage() {
             </h2>
 
             {profiles?.length ? (
-              <div className={styles.profileList}>
-                {profiles.map((profile) => (
-                  <div className={styles.listenerProfile} key={profile.id}>
-                    <span aria-hidden="true">
-                      {avatarSymbols[profile.avatar] ?? "✦"}
-                    </span>
-
-                    <div>
-                        <strong>{profile.name}</strong>
-                        <p>Ages {profile.age_band}</p>
-                    </div>
-
-                    <ProfileControls profile={profile} />
-                  </div>
-                ))}
-              </div>
+              <ListenerProfileList
+                profiles={profiles}
+                activeListenerId={activeListenerId}
+              />
             ) : (
               <p>
                 Profiles keep favourites, recommendations and listening
